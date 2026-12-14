@@ -1,13 +1,13 @@
 on:
   push:
-    # Sequence of patterns matched against refs/tags
+    # a release only starts from a version tag, e.g. v0.0.1
     tags:
-      - 'v*' # Push events to matching v*, i.e. v1.0, v20.15.10
+      - 'v*'
 
-name: release all os — mac signed & notarized, windows, linux
+name: release all os — windows, linux, macos (unsigned)
 
 permissions:
-  contents: write # Required to create releases and upload assets
+  contents: write # required to create the draft release and upload assets
 
 jobs:
   create-release:
@@ -37,6 +37,9 @@ jobs:
     runs-on: ${{ matrix.os }}
 
     strategy:
+      # one platform failing must not cancel the others: partial artifacts are
+      # still worth keeping, and the log of the failing job stays readable
+      fail-fast: false
       matrix:
         include:
           - os: ubuntu-latest
@@ -89,12 +92,12 @@ jobs:
         with:
           node-version: '23'
 
-      - name: npm install in ./src/client-viewer
+      - name: npm ci in ./src/client-viewer
         run: |
           cd ./src/client-viewer
           npm ci
 
-      - name: npm install in ./
+      - name: npm ci in ./
         run: npm ci
 
       - name: Install Linux build dependencies
@@ -103,39 +106,17 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y libfuse2
 
-      - name: Create .env file for client-viewer with Google Analytics tag (macOS)
-        if: ${{ matrix.platform == 'macos' }}
-        run: |
-
-      - name: Create .env file for client-viewer with Google Analytics tag (Windows)
-        if: ${{ matrix.platform == 'windows' }}
-        run: |
-
-      - name: Create .env file for client-viewer with Google Analytics tag (Linux)
-        if: ${{ matrix.platform == 'linux' }}
-        run: |
-
-      - name: npm build on Windows
+      - name: Build on Windows
         if: ${{ matrix.platform == 'windows' }}
         shell: pwsh
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
-          AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
-          AZURE_CLIENT_SECRET: ${{ secrets.AZURE_CLIENT_SECRET }}
         run: |
-          # 1. Pre-install the Azure Trusted Signing module
-          # This prevents electron-builder from running the buggy 'install' sub-routine
-          Set-PSRepository -Name PSGallery -InstallationPolicy Trusted
-          Install-Module -Name TrustedSigning -AllowPrerelease -Force -Scope CurrentUser
-          
+          # electron-builder occasionally trips over a half written cache on the
+          # runners, so the build gets a couple of retries before giving up
           $ErrorActionPreference = 'Stop'
           $attempts = 3
           for ($i = 1; $i -le $attempts; $i++) {
             Write-Host "Build attempt $($i)/$($attempts)"
-            
             npm run ${{ matrix.build_command }}
-            
             if ($LASTEXITCODE -eq 0) { exit 0 }
             if ($i -lt $attempts) {
               Write-Host "Build failed. Retrying in 20s..."
@@ -144,29 +125,26 @@ jobs:
           }
           exit $LASTEXITCODE
 
-      - name: npm build on macOS
+      - name: Build on macOS
         if: ${{ matrix.platform == 'macos' }}
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          # certificate for signing (base64-encoded .p12) and its password
-          CSC_LINK: ${{ secrets.MAC_CERTS }}
-          CSC_KEY_PASSWORD: ${{ secrets.MAC_CERTS_PASSWORD }}
+          # unsigned build: no certificate is configured, so electron-builder
+          # skips signing and the produced dmg is not notarized on purpose
+          CSC_IDENTITY_AUTO_DISCOVERY: false
         run: npm run ${{ matrix.build_command }}
 
-      - name: npm build on Linux
+      - name: Build on Linux
         if: ${{ matrix.platform == 'linux' }}
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: npm run ${{ matrix.build_command }}
 
-      - name: Rename Linux update manifest for non-x64
+      - name: Rename Linux update manifest per arch
         if: ${{ matrix.platform == 'linux' }}
         run: |
           if [ -f dist/latest-linux.yml ]; then
             mv dist/latest-linux.yml dist/latest-${{ matrix.build_name }}.yml
           fi
 
-      - name: Rename Windows update manifest for non-x64
+      - name: Rename Windows update manifest per arch
         if: ${{ matrix.platform == 'windows' }}
         shell: pwsh
         run: |
@@ -175,31 +153,12 @@ jobs:
             Rename-Item $manifest "latest-${{ matrix.build_name }}.yml"
           }
 
-      - name: Rename macOS update manifest for arm builds
+      - name: Rename macOS update manifest per arch
         if: ${{ matrix.platform == 'macos' }}
         run: |
           if [ -f dist/latest-mac.yml ]; then
             mv dist/latest-mac.yml dist/latest-${{ matrix.build_name }}.yml
           fi
-
-      - name: Notarize and staple macOS DMG
-        if: ${{ matrix.platform == 'macos' }}
-        env:
-          APPLE_ID: ${{ secrets.APPLE_ID }}
-          APPLE_APP_SPECIFIC_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
-          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
-        run: |
-          shopt -s nullglob
-          for dmg in dist/*.dmg; do
-            echo "Submitting $dmg for notarization"
-            xcrun notarytool submit "$dmg" \
-              --apple-id "$APPLE_ID" \
-              --team-id "$APPLE_TEAM_ID" \
-              --password "$APPLE_APP_SPECIFIC_PASSWORD" \
-              --wait
-            echo "Stapling ticket to $dmg"
-            xcrun stapler staple "$dmg"
-          done
 
       - name: Upload binaries to release
         uses: xresloader/upload-to-github-release@v1
