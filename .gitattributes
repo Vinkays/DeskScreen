@@ -1,0 +1,23 @@
+# normalize line endings: the repository stores LF, checkouts get LF too,
+# so a Windows and a macOS clone produce identical diffs
+* text=auto eol=lf
+
+# binaries must never be converted
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.icns binary
+*.webp binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.mp3 binary
+*.wav binary
+*.exe binary
+*.dll binary
+*.node binary
+*.zip binary
+*.7z binary
+*.pdf binary
