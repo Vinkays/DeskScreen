@@ -1,0 +1,70 @@
+/* the language list is drawn inside the card rather than handed to the OS, so
+   its height can be capped against the visible area on any device */
+.settings-language-trigger {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	width: 100%;
+	height: 30px;
+	padding: 0 8px;
+	border: 1px solid rgba(255, 255, 255, 0.18);
+	border-radius: 4px;
+	background: rgba(255, 255, 255, 0.09);
+	color: #ffffff;
+	font-size: 12px;
+	font-weight: 500;
+	cursor: pointer;
+}
+
+.settings-language-trigger:hover {
+	background: rgba(255, 255, 255, 0.14);
+}
+
+.settings-language-list {
+	margin-top: 4px;
+	max-height: min(200px, 32dvh);
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	-webkit-overflow-scrolling: touch;
+	border-radius: 4px;
+	background: rgba(255, 255, 255, 0.06);
+}
+
+.settings-language-item {
+	display: block;
+	width: 100%;
+	padding: 7px 8px;
+	border: none;
+	background: transparent;
+	color: #ffffff;
+	font-size: 12px;
+	text-align: left;
+	cursor: pointer;
+}
+
+.settings-language-item:hover {
+	background: rgba(255, 255, 255, 0.12);
+}
+
+.settings-language-item.is-active {
+	background: rgba(45, 114, 210, 0.45);
+}
+
+/* all controls drawn on top of the shared frame use pure white glyphs */
+.player-overlay-button .bp5-icon,
+.player-overlay-button .bp4-icon,
+.player-overlay-button svg,
+.player-overlay-button .bp5-icon svg {
+	color: #ffffff !important;
+	fill: #ffffff !important;
+}
+
+.player-overlay-button:hover {
+	background-color: rgba(40, 46, 54, 0.78) !important;
+}
+
+/* the height ceiling comes from the fixed wrapper in PlayerView; this only
+   keeps momentum scrolling smooth inside the card */
+.settings-card {
+	-webkit-overflow-scrolling: touch;
+}

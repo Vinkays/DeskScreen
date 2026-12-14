@@ -1,0 +1,117 @@
+.viewer-language-picker {
+	position: fixed;
+	top: calc(10px + env(safe-area-inset-top, 0px));
+	right: calc(12px + env(safe-area-inset-right, 0px));
+	z-index: 60;
+	font-family: inherit;
+}
+
+.viewer-language-trigger {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	height: 32px;
+	padding: 0 10px;
+	border: 1px solid rgba(16, 22, 26, 0.12);
+	border-radius: 8px;
+	background-color: rgba(255, 255, 255, 0.9);
+	color: #1f2b33;
+	font-size: 13px;
+	font-weight: 500;
+	cursor: pointer;
+	box-shadow: 0 2px 8px rgba(16, 22, 26, 0.08);
+	transition:
+		background-color 0.15s ease,
+		box-shadow 0.15s ease;
+}
+
+.viewer-language-trigger:hover {
+	background-color: #ffffff;
+	box-shadow: 0 4px 12px rgba(16, 22, 26, 0.12);
+}
+
+.viewer-language-trigger-label {
+	max-width: 96px;
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+.viewer-language-menu {
+	position: absolute;
+	top: calc(100% + 6px);
+	right: 0;
+	width: 200px;
+	background-color: #ffffff;
+	border-radius: 10px;
+	box-shadow: 0 10px 28px rgba(16, 22, 26, 0.2);
+	padding: 8px;
+	animation: viewer-language-pop 0.14s ease-out;
+}
+
+.viewer-language-menu-title {
+	display: block;
+	padding: 2px 8px 6px;
+	font-size: 11px;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: #7a8794;
+}
+
+.viewer-language-menu-list {
+	display: flex;
+	flex-direction: column;
+	/* the list stays usable on a short phone screen instead of running off it */
+	max-height: min(60vh, 360px);
+	overflow-y: auto;
+	overscroll-behavior: contain;
+}
+
+.viewer-language-option {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	width: 100%;
+	padding: 7px 8px;
+	border: none;
+	border-radius: 6px;
+	background: transparent;
+	color: #1f2b33;
+	font-size: 13px;
+	text-align: left;
+	cursor: pointer;
+}
+
+.viewer-language-option:hover {
+	background-color: #f1f5f9;
+}
+
+.viewer-language-option.is-active {
+	background-color: #e8f2fb;
+	color: #106ba3;
+	font-weight: 600;
+}
+
+@keyframes viewer-language-pop {
+	from {
+		opacity: 0;
+		transform: translateY(-4px);
+	}
+
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+@media (max-width: 420px) {
+	.viewer-language-trigger-label {
+		display: none;
+	}
+
+	.viewer-language-trigger {
+		width: 34px;
+		justify-content: center;
+		padding: 0;
+	}
+}

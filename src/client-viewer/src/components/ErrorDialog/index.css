@@ -1,0 +1,133 @@
+.error-dialog-overlay {
+	position: fixed;
+	inset: 0;
+	z-index: 200;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 24px;
+	background: rgba(16, 22, 26, 0.55);
+	backdrop-filter: blur(6px);
+	-webkit-backdrop-filter: blur(6px);
+	animation: error-dialog-fade 0.18s ease-out;
+}
+
+.error-dialog-card {
+	width: 100%;
+	max-width: 380px;
+	max-height: calc(100dvh - 48px);
+	overflow-y: auto;
+	padding: 24px 22px 18px;
+	border-radius: 16px;
+	background: #ffffff;
+	box-shadow: 0 24px 60px rgba(16, 22, 26, 0.28);
+	text-align: center;
+	animation: error-dialog-pop 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.error-dialog-badge {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 46px;
+	height: 46px;
+	margin: 0 auto 14px;
+	border-radius: 50%;
+	background: rgba(205, 66, 70, 0.12);
+	color: #cd4246;
+}
+
+.error-dialog-title {
+	margin: 0 0 8px;
+	font-size: 18px;
+	line-height: 1.35;
+	font-weight: 600;
+	color: #1c2127;
+}
+
+.error-dialog-reason {
+	margin: 0;
+	font-size: 15px;
+	line-height: 1.5;
+	color: #404854;
+}
+
+.error-dialog-hint {
+	margin: 6px 0 0;
+	font-size: 13px;
+	line-height: 1.55;
+	color: #738091;
+}
+
+.error-dialog-actions {
+	display: flex;
+	gap: 10px;
+	margin-top: 20px;
+}
+
+.error-dialog-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	flex: 1 1 0;
+	min-height: 40px;
+	padding: 0 14px;
+	border: 0;
+	border-radius: 10px;
+	font-size: 14px;
+	font-weight: 600;
+	cursor: pointer;
+	transition:
+		background-color 0.15s ease,
+		color 0.15s ease;
+	-webkit-tap-highlight-color: transparent;
+}
+
+.error-dialog-btn svg {
+	fill: currentColor;
+}
+
+.error-dialog-btn:focus,
+.error-dialog-btn:focus-visible {
+	outline: none;
+	box-shadow: 0 0 0 2px rgba(45, 114, 210, 0.4);
+}
+
+.error-dialog-btn.is-primary {
+	background: #2d72d2;
+	color: #ffffff;
+}
+
+.error-dialog-btn.is-primary:hover {
+	background: #215db0;
+}
+
+.error-dialog-btn.is-ghost {
+	background: #eef1f4;
+	color: #404854;
+}
+
+.error-dialog-btn.is-ghost:hover {
+	background: #e1e6ec;
+}
+
+@keyframes error-dialog-fade {
+	from {
+		opacity: 0;
+	}
+	to {
+		opacity: 1;
+	}
+}
+
+@keyframes error-dialog-pop {
+	from {
+		opacity: 0;
+		transform: translateY(8px) scale(0.97);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}

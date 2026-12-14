@@ -1,0 +1,30 @@
+DeskScreen
+==========
+
+Copyright (C) 2026 VinKay and the DeskScreen contributors.
+
+This product is a modified version of Deskreen Community Edition
+(https://github.com/pavlobu/deskreen), Copyright (C) Pavlo (Paul) Buidenkov,
+and is distributed under the GNU Affero General Public License, version 3
+or (at your option) any later version. See the LICENSE file for the full text.
+
+Modifications relative to the upstream project include, but are not limited to:
+
+  * rebranding of the application, the desktop UI and the browser viewer
+    (Deskreen CE -> DeskScreen), including application identifiers,
+    configuration keys and the application icon
+  * a rewritten viewer player UI (overlay controls, mobile gesture handling,
+    in-player settings panel)
+  * removal of analytics, telemetry, update-check and commercial upsell code
+  * removal of upstream documentation, funding and community files that were
+    not part of the runtime
+
+Because the upstream work is licensed under the AGPL-3.0, these modifications
+are released under the same license and cannot be redistributed under a more
+permissive or proprietary license. Anyone distributing a build of this software
+must also make the complete corresponding source code available as required by
+section 6 of that license.
+
+The DeskScreen name, logo and application icon are original assets of this
+project. No trademark or branding rights from the upstream project are claimed
+or transferred.

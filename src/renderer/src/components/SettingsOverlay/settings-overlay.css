@@ -1,0 +1,34 @@
+.tab-panel-wide-custom-style {
+	width: 100%;
+}
+
+/* the settings card has a fixed 90vh height: scroll the whole card so nothing
+   (trusted devices, reset button, about block) gets clipped */
+#settings-overlay-inner {
+	overflow-x: hidden;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	-webkit-overflow-scrolling: touch;
+}
+
+#settings-overlay-inner::-webkit-scrollbar {
+	width: 8px;
+}
+
+#settings-overlay-inner::-webkit-scrollbar-thumb {
+	background: rgba(16, 22, 26, 0.18);
+	border-radius: 4px;
+}
+
+#settings-overlay-inner::-webkit-scrollbar-thumb:hover {
+	background: rgba(16, 22, 26, 0.3);
+}
+
+.settings-about-block {
+	padding-bottom: 8px;
+}
+
+.settings-about-block img {
+	width: 72px;
+	height: 72px;
+}
