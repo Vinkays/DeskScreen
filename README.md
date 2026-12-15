@@ -1,5 +1,9 @@
 # DeskScreen
 
+<div align="center">
+  <img src="resources/screenshot.jpg" width="40%" alt="DeskScreen provider window" />
+</div>
+
 **English** | [简体中文](./README.zh-CN.md)
 
 ![platform](https://img.shields.io/badge/platform-Windows%20%7C%20MacOS%20%7C%20Linux-lightgrey)
